@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <link rel="icon" type="image/webp" href="assets/pianot-app-icon.webp">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09120e">
+  <title>علاقه‌مندی‌های من | PIANOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-dark: #09120e;
+      --forest-mid: #162b23;
+      --cream: #f6f4ec;
+      --surface: #ffffff;
+      --gold: #d6b26e;
+      --gold-light: #ebd097;
+      --ink: #162620;
+      --muted: #617069;
+      --border: rgba(22, 38, 32, 0.11);
+      --border-gold: rgba(214, 178, 110, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--forest-dark);
+      color: #dce6e0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(214, 178, 110, 0.22);
+    }
+    .topbar-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-links { display: flex; gap: 16px; white-space: nowrap; }
+    .topbar-links a:hover { color: var(--gold-light); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand-logo img { height: 30px; width: auto; display: block; }
+    .nav { display: flex; align-items: center; gap: 20px; }
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #273a33;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .nav a.is-active, .nav a:hover {
+      color: var(--forest-dark);
+      border-bottom-color: var(--gold);
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-auth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--forest-dark);
+      color: #f7f5ef;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.14);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      color: var(--forest-dark);
+    }
+    .badge-count {
+      position: absolute;
+      top: -6px;
+      inset-inline-end: -6px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.16);
+      background: #fff;
+      color: var(--forest-dark);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Page Wrap */
+    .account-page-wrap { padding: 26px 0 64px; }
+
+    .account-breadcrumb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .account-breadcrumb { display: flex; align-items: center; gap: 6px; }
+    .account-breadcrumb strong { color: var(--forest-dark); }
+    .account-back-shop {
+      font-weight: 700;
+      color: var(--forest-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ece8db;
+    }
+
+    .account-hero-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 26px 30px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 15% 20%, rgba(214, 178, 110, 0.2), transparent 52%),
+                  linear-gradient(135deg, #0b1813 0%, #172e25 65%, #09120e 100%);
+      color: #f7f5ef;
+      border: 1px solid var(--border-gold);
+      margin-bottom: 22px;
+    }
+    .account-eyebrow {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+    }
+    .account-hero-strip h1 { margin: 6px 0 0; font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #fff; }
+    .account-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e8cb8e 0%, #c69d52 100%);
+      color: #0b1813;
+      font-size: 13px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* 2-Column Account Grid */
+    .account-grid {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .account-sidebar {
+      position: sticky;
+      top: 96px;
+      background: linear-gradient(180deg, #0b1712 0%, #13251e 100%);
+      color: #f7f5ef;
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 18px 40px rgba(9, 18, 14, 0.16);
+    }
+    .account-profile-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .account-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(214, 178, 110, 0.18);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .account-profile-box strong { display: block; font-size: 14px; color: #fff; }
+    .account-profile-box span { font-size: 11px; color: #b8c7bf; }
+    .account-nav-group { display: flex; flex-direction: column; gap: 6px; }
+    .account-nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      padding-inline: 6px;
+      margin-bottom: 2px;
+    }
+    .account-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #d6e1db;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: 160ms ease;
+    }
+    .account-nav-link:hover {
+      background: rgba(214, 178, 110, 0.12);
+      border-color: rgba(214, 178, 110, 0.36);
+      color: var(--gold-light);
+    }
+    .account-nav-link.is-active {
+      background: linear-gradient(135deg, rgba(214, 178, 110, 0.24), rgba(214, 178, 110, 0.06));
+      border-color: var(--border-gold);
+      color: #fff;
+    }
+    .account-exit-link {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c8d5ce;
+      border: 1px dashed rgba(214, 178, 110, 0.35);
+    }
+
+    /* Content Card */
+    .account-content-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 14px 32px rgba(22, 38, 32, 0.06);
+      display: grid;
+      gap: 20px;
+    }
+    .account-content-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #ece9de;
+    }
+    .account-kicker {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      color: #9b7d41;
+      font-weight: 700;
+    }
+    .account-content-head h2 { margin: 4px 0 4px; font-size: 22px; color: var(--forest-dark); }
+    .account-content-head p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .wish-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sort-segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 13px;
+      background: #0e1d17;
+      border: 1px solid rgba(214, 178, 110, 0.36);
+      gap: 3px;
+    }
+    .sort-btn {
+      border: 0;
+      background: transparent;
+      color: #c9d6cf;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sort-btn.is-active {
+      background: linear-gradient(135deg, #e8cb8e 0%, #c69d52 100%);
+      color: #0b1813;
+    }
+    .btn-secondary-sm {
+      border: 1px solid rgba(22, 38, 32, 0.16);
+      background: #faf9f4;
+      color: var(--forest-dark);
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .wish-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 22px rgba(22, 38, 32, 0.04);
+    }
+    .wish-cover {
+      padding: 16px;
+      background: linear-gradient(155deg, #0d1c16 0%, #193128 100%);
+      color: #f7f5ef;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wish-notes { font-size: 22px; color: var(--gold-light); letter-spacing: 4px; }
+    .wish-remove {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 9px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .wish-body { padding: 14px 16px 16px; display: grid; gap: 8px; flex: 1; }
+    .wish-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--forest-dark); }
+    .wish-meta { font-size: 12px; color: var(--muted); }
+    .wish-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #f0ede3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wish-price { font-size: 13px; font-weight: 800; color: var(--forest-dark); }
+    .move-cart-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #13251e 0%, #224035 100%);
+      color: #f7f5ef;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wish-empty {
+      text-align: center;
+      padding: 44px 20px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 0%, rgba(214, 178, 110, 0.14), transparent 65%), #faf9f4;
+      border: 1px dashed rgba(214, 178, 110, 0.55);
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+    }
+    .wish-empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(214, 178, 110, 0.2);
+      color: var(--forest-dark);
+      font-size: 22px;
+    }
+    .wish-empty strong { font-size: 16px; color: var(--forest-dark); }
+    .wish-empty p { margin: 0; font-size: 13px; color: var(--muted); max-width: 380px; }
+    .empty-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 80;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--forest-dark);
+      color: #f7f5ef;
+      border: 1px solid rgba(214, 178, 110, 0.5);
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 200ms ease;
+      pointer-events: none;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .nav {
+        display: none;
+        position: fixed;
+        top: 112px;
+        inset-inline: 0;
+        z-index: 59;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px 16px 18px;
+        background: #0d1c16;
+        border-bottom: 1px solid rgba(214, 178, 110, 0.35);
+      }
+      .nav.is-open { display: flex; }
+      .nav a { color: #f7f5ef; padding: 10px 12px; border-radius: 10px; border-bottom: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .account-grid { grid-template-columns: 1fr; }
+      .account-sidebar { position: static; }
+    }
+    @media (max-width: 560px) {
+      .topbar-motto { display: none; }
+      .btn-auth { padding: 0 11px; font-size: 12px; }
+      .account-content-card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="topbar-motto">جهانی از نت‌ها، برای لحظه‌هایی که موسیقی آغاز می‌شود</div>
+        <div class="topbar-links">
+          <a href="faq.html">سوالات متداول</a>
+          <a href="contact.html">پشتیبانی</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand-logo" href="index.html" aria-label="PIANOT">
+          <img src="assets/pianot-wordmark.webp" alt="PIANOT">
+        </a>
+        <nav class="nav" id="mainNav" aria-label="ناوبری اصلی">
+          <a href="index.html">خانه</a>
+          <a href="shop.html">فروشگاه نت‌ها</a>
+          <a href="beginner.html">سطح نوازندگی</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn-auth" href="login.html">ورود / ثبت‌نام</a>
+          <a class="icon-btn" href="wishlist.html" aria-label="علاقه‌مندی‌ها">
+            <span class="badge-count" id="wishBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.4 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+            <span class="badge-count" id="cartBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7l-1.5-3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+            </svg>
+          </a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="account-page-wrap">
+    <div class="container">
+      <div class="account-breadcrumb-bar">
+        <nav class="account-breadcrumb" aria-label="مسیر صفحه">
+          <a href="index.html">خانه</a>
+          <span>/</span>
+          <a href="dashboard.html">حساب کاربری</a>
+          <span>/</span>
+          <strong>علاقه‌مندی‌های من</strong>
+        </nav>
+        <a class="account-back-shop" href="shop.html">بازگشت به فروشگاه ↖</a>
+      </div>
+
+      <div class="account-hero-strip">
+        <div>
+          <span class="account-eyebrow">PIANOT / MY ACCOUNT</span>
+          <h1>علاقه‌مندی‌های من</h1>
+        </div>
+        <a class="account-cta-btn" href="shop.html">کشف نت‌های جدید ←</a>
+      </div>
+
+      <div class="account-grid">
+        <aside class="account-sidebar" aria-label="منوی حساب کاربری">
+          <div class="account-profile-box">
+            <div class="account-avatar" aria-hidden="true">♪</div>
+            <div>
+              <strong id="sidebarUserName">کاربر PIANOT</strong>
+              <span>فضای شخصی شما</span>
+            </div>
+          </div>
+
+          <div class="account-nav-group">
+            <span class="account-nav-label">حساب کاربری</span>
+            <a class="account-nav-link" href="dashboard.html">داشبورد</a>
+            <a class="account-nav-link" href="library.html">کتابخانه نت‌ها</a>
+            <a class="account-nav-link" href="orders.html">سفارش‌های من</a>
+            <a class="account-nav-link" href="purchase-history.html">تاریخچه خرید</a>
+            <a class="account-nav-link is-active" href="wishlist.html">علاقه‌مندی‌ها</a>
+          </div>
+
+          <div class="account-nav-group">
+            <span class="account-nav-label">تنظیمات حساب</span>
+            <a class="account-nav-link" href="profile.html">اطلاعات حساب</a>
+            <a class="account-nav-link" href="change-password.html">تغییر رمز عبور</a>
+          </div>
+
+          <a class="account-exit-link" href="index.html">بازگشت به سایت ↗</a>
+        </aside>
+
+        <section class="account-content-card" aria-label="لیست علاقه‌مندی‌ها">
+          <div class="account-content-head">
+            <div>
+              <span class="account-kicker">SAVED FOR LATER</span>
+              <h2>علاقه‌مندی‌های من</h2>
+              <p>نت‌هایی که برای بررسی یا خرید در آینده ذخیره کرده‌ای.</p>
+            </div>
+            <div class="wish-toolbar">
+              <div class="sort-segmented" role="group" aria-label="مرتب‌سازی">
+                <button type="button" class="sort-btn is-active" data-sort="default">پیش‌فرض</button>
+                <button type="button" class="sort-btn" data-sort="price-asc">ارزان‌ترین ↓</button>
+                <button type="button" class="sort-btn" data-sort="price-desc">گران‌ترین ↑</button>
+              </div>
+              <button type="button" class="btn-secondary-sm" id="moveAllBtn">افزودن همه به سبد</button>
+            </div>
+          </div>
+
+          <div class="wish-grid" id="wishGrid"></div>
+
+          <div class="wish-empty" id="wishEmpty" hidden>
+            <div class="wish-empty-icon" aria-hidden="true">♥</div>
+            <strong>موردی برای نمایش وجود ندارد.</strong>
+            <p>در فروشگاه یا صفحات سطوح نوازندگی روی آیکون قلب بزن تا قطعات موردعلاقه‌ات اینجا ذخیره شوند.</p>
+            <div class="empty-links">
+              <a class="account-cta-btn" href="shop.html">ورود به فروشگاه ←</a>
+              <a class="btn-secondary-sm" href="beginner.html">سطح مبتدی</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="wishToast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const grid = document.getElementById('wishGrid');
+      const emptyEl = document.getElementById('wishEmpty');
+      const toastEl = document.getElementById('wishToast');
+      const moveAllBtn = document.getElementById('moveAllBtn');
+      const sortButtons = Array.from(document.querySelectorAll('.sort-btn'));
+      let activeSort = 'default';
+
+      const readArr = (k) => {
+        try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (_) { return []; }
+      };
+      const writeArr = (k, v) => {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+      };
+      const fmtPrice = (n) => Number(n || 0).toLocaleString('fa-IR') + ' تومان';
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('is-show'), 2000);
+      }
+
+      function syncProfileName() {
+        try {
+          const p = JSON.parse(localStorage.getItem('pianot_profile') || '{}');
+          const el = document.getElementById('sidebarUserName');
+          if (el && p.fullName) el.textContent = p.fullName;
+        } catch (_) {}
+      }
+
+      function syncBadges() {
+        const w = document.getElementById('wishBadge');
+        const c = document.getElementById('cartBadge');
+        if (w) w.textContent = readArr('pianot_wish').length;
+        if (c) c.textContent = readArr('pianot_cart').reduce((s, x) => s + Number(x.qty || 1), 0);
+      }
+
+      function render() {
+        let items = [...readArr('pianot_wish')];
+        if (activeSort === 'price-asc') items.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+        if (activeSort === 'price-desc') items.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+
+        moveAllBtn.hidden = items.length === 0;
+        if (!items.length) {
+          grid.innerHTML = '';
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+
+        grid.innerHTML = items.map((s) => `
+          <article class="wish-card">
+            <div class="wish-cover">
+              <span class="wish-notes">${s.notes || '♪ ♩ 𝄞'}</span>
+              <button type="button" class="wish-remove" data-remove="${s.id}">حذف</button>
+            </div>
+            <div class="wish-body">
+              <h3 class="wish-title"><a href="product.html?id=${s.id}">${s.title}</a></h3>
+              <div class="wish-meta">${s.composer || 'PIANOT Edition'} · ${s.level || 'متوسط'}</div>
+              <div class="wish-foot">
+                <span class="wish-price">${fmtPrice(s.price)}</span>
+                <button type="button" class="move-cart-btn" data-move="${s.id}">افزودن به سبد</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      grid.addEventListener('click', (e) => {
+        const rem = e.target.closest('[data-remove]');
+        if (rem) {
+          const next = readArr('pianot_wish').filter((x) => String(x.id) !== String(rem.dataset.remove));
+          writeArr('pianot_wish', next);
+          syncBadges();
+          render();
+          showToast('از علاقه‌مندی‌ها حذف شد.');
+          return;
+        }
+        const move = e.target.closest('[data-move]');
+        if (move) {
+          const wish = readArr('pianot_wish');
+          const item = wish.find((x) => String(x.id) === String(move.dataset.move));
+          if (!item) return;
+          const cart = readArr('pianot_cart');
+          const found = cart.find((x) => String(x.id) === String(item.id));
+          if (found) found.qty = Number(found.qty || 1) + 1;
+          else cart.push({ ...item, qty: 1 });
+          writeArr('pianot_cart', cart);
+          syncBadges();
+          showToast(`«${item.title}» به سبد خرید اضافه شد.`);
+        }
+      });
+
+      moveAllBtn.addEventListener('click', () => {
+        const wish = readArr('pianot_wish');
+        if (!wish.length) return;
+        const cart = readArr('pianot_cart');
+        wish.forEach((item) => {
+          const found = cart.find((x) => String(x.id) === String(item.id));
+          if (found) found.qty = Number(found.qty || 1) + 1;
+          else cart.push({ ...item, qty: 1 });
+        });
+        writeArr('pianot_cart', cart);
+        syncBadges();
+        showToast('همه موارد به سبد خرید اضافه شدند.');
+      });
+
+      sortButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSort = btn.dataset.sort || 'default';
+          sortButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+          render();
+        });
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', () => {
+          const open = mainNav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      syncProfileName();
+      syncBadges();
+      render();
+    })();
+  </script>
+</body>
+</html>

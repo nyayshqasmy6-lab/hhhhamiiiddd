@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <link rel="icon" type="image/webp" href="assets/pianot-app-icon.webp">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09120e">
+  <title>تماس با ما | PIANOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-dark: #09120e;
+      --forest-mid: #162b23;
+      --cream: #f6f4ec;
+      --surface: #ffffff;
+      --gold: #d6b26e;
+      --gold-light: #ebd097;
+      --ink: #162620;
+      --muted: #617069;
+      --border: rgba(22, 38, 32, 0.11);
+      --border-gold: rgba(214, 178, 110, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--forest-dark);
+      color: #dce6e0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(214, 178, 110, 0.22);
+    }
+    .topbar-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-links { display: flex; gap: 16px; white-space: nowrap; }
+    .topbar-links a:hover { color: var(--gold-light); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand-logo img { height: 30px; width: auto; display: block; }
+    .nav { display: flex; align-items: center; gap: 20px; }
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #273a33;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .nav a.is-active, .nav a:hover {
+      color: var(--forest-dark);
+      border-bottom-color: var(--gold);
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-auth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--forest-dark);
+      color: #f7f5ef;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.14);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      color: var(--forest-dark);
+    }
+    .badge-count {
+      position: absolute;
+      top: -6px;
+      inset-inline-end: -6px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.16);
+      background: #fff;
+      color: var(--forest-dark);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Banner */
+    .contact-banner {
+      background: radial-gradient(circle at 18% 30%, rgba(214, 178, 110, 0.2), transparent 48%),
+                  linear-gradient(135deg, #0c1b15 0%, #172e25 65%, #09120e 100%);
+      color: #f7f5ef;
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(214, 178, 110, 0.28);
+    }
+    .breadcrumb { font-size: 12px; color: #c2d0c8; margin-bottom: 10px; }
+    .contact-banner h1 { margin: 0 0 6px; font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: #fff; }
+    .contact-banner-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      letter-spacing: 2.6px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    /* Main Layout */
+    .contact-main { padding: 34px 0 64px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.9fr) minmax(0, 1.25fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .info-panel {
+      background: radial-gradient(circle at 15% 15%, rgba(214, 178, 110, 0.18), transparent 50%),
+                  linear-gradient(155deg, #0b1813 0%, #162c24 65%, #08120e 100%);
+      color: #f7f5ef;
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      box-shadow: 0 20px 46px rgba(9, 18, 14, 0.16);
+    }
+    .info-panel .eyebrow {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .info-panel h2 { margin: 4px 0 6px; font-size: 22px; color: #fff; }
+    .info-panel p { margin: 0; font-size: 13px; line-height: 1.95; color: #c7d5cd; }
+
+    .channel-list { display: grid; gap: 12px; }
+    .channel-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(214, 178, 110, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .channel-card small { display: block; font-size: 11px; color: var(--gold-light); margin-bottom: 2px; }
+    .channel-card strong { font-size: 13px; color: #fff; }
+    .copy-btn {
+      border: 1px solid rgba(214, 178, 110, 0.45);
+      background: rgba(214, 178, 110, 0.14);
+      color: var(--gold-light);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(214, 178, 110, 0.28); }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .quick-chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e3ece7;
+    }
+    .quick-chip:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    /* Form Card */
+    .form-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 14px 34px rgba(22, 38, 32, 0.06);
+    }
+    .form-head { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #ece9de; }
+    .form-head h2 { margin: 0 0 4px; font-size: 21px; color: var(--forest-dark); }
+    .form-head p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .contact-form { display: grid; gap: 16px; }
+    .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--forest-dark); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #d7d1c2;
+      background: #faf9f4;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: 160ms ease;
+    }
+    .field textarea { min-height: 124px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(214, 178, 110, 0.2);
+    }
+
+    .form-feedback {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #e6f4ec;
+      color: #1c6343;
+      border: 1px solid #b9dfc8;
+    }
+
+    .submit-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .submit-note { font-size: 12px; color: var(--muted); }
+    .btn-submit {
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 13px;
+      border: 0;
+      background: linear-gradient(135deg, #e8cb8e 0%, #c69d52 100%);
+      color: var(--forest-dark);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(214, 178, 110, 0.25);
+    }
+    .btn-submit:hover { transform: translateY(-1px); }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(180deg, #0c1b15 0%, #070f0c 100%);
+      color: #dce6e0;
+      padding: 46px 0 38px;
+      border-top: 1px solid rgba(214, 178, 110, 0.28);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+    .footer-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+      margin-bottom: 12px;
+      filter: brightness(0) invert(1) sepia(0.18) saturate(0.75);
+    }
+    .footer-brand p { margin: 0; font-size: 13px; line-height: 1.9; color: #b7c6be; max-width: 300px; }
+    .footer h4 { margin: 0 0 12px; font-size: 14px; color: var(--gold-light); }
+    .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13px; color: #c8d5ce; }
+    .footer a:hover { color: #fff; }
+
+    /* Mobile Top-Only Menu */
+    @media (max-width: 960px) {
+      .nav {
+        display: none;
+        position: fixed;
+        top: 112px;
+        inset-inline: 0;
+        z-index: 59;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px 16px 18px;
+        background: #0d1c16;
+        border-bottom: 1px solid rgba(214, 178, 110, 0.35);
+      }
+      .nav.is-open { display: flex; }
+      .nav a { color: #f7f5ef; padding: 10px 12px; border-radius: 10px; border-bottom: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .topbar-motto { display: none; }
+      .btn-auth { padding: 0 11px; font-size: 12px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .form-panel, .info-panel { padding: 22px 18px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="topbar-motto">جهانی از نت‌ها، برای لحظه‌هایی که موسیقی آغاز می‌شود</div>
+        <div class="topbar-links">
+          <a href="faq.html">سوالات متداول</a>
+          <a href="contact.html">پشتیبانی</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand-logo" href="index.html" aria-label="PIANOT">
+          <img src="assets/pianot-wordmark.webp" alt="PIANOT">
+        </a>
+        <nav class="nav" id="mainNav" aria-label="ناوبری اصلی">
+          <a href="index.html">خانه</a>
+          <a href="shop.html">فروشگاه نت‌ها</a>
+          <a href="beginner.html">سطح نوازندگی</a>
+          <a href="about.html">درباره ما</a>
+          <a class="is-active" href="contact.html">تماس با ما</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn-auth" href="login.html">ورود / ثبت‌نام</a>
+          <a class="icon-btn" href="wishlist.html" aria-label="علاقه‌مندی‌ها">
+            <span class="badge-count" id="wishBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.4 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+            <span class="badge-count" id="cartBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7l-1.5-3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+            </svg>
+          </a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="contact-banner">
+    <div class="container">
+      <div class="breadcrumb">خانه / PIANOT</div>
+      <h1>تماس با ما</h1>
+      <div class="contact-banner-sub">A CURATED WORLD OF PIANO SHEET MUSIC</div>
+    </div>
+  </section>
+
+  <main class="contact-main">
+    <div class="container">
+      <div class="contact-grid">
+        <aside class="info-panel" aria-label="راه‌های ارتباطی">
+          <div>
+            <span class="eyebrow">ATELIER SUPPORT</span>
+            <h2>در ارتباط بمانیم</h2>
+            <p>برای پرسش درباره محصولات، سفارش‌ها، درخواست تنظیم قطعه یا همکاری می‌توانید از راه‌های زیر با ما در تماس باشید.</p>
+          </div>
+
+          <div class="channel-list">
+            <div class="channel-card">
+              <div>
+                <small>ایمیل رسمی پشتیبانی</small>
+                <strong dir="ltr">hello@pianot.example</strong>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn">کپی ایمیل</button>
+            </div>
+            <div class="channel-card">
+              <div>
+                <small>زمان پاسخگویی</small>
+                <strong>شنبه تا پنجشنبه · ۹ تا ۲۰</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-links">
+            <a class="quick-chip" href="faq.html">سوالات متداول</a>
+            <a class="quick-chip" href="orders.html">پیگیری سفارش</a>
+            <a class="quick-chip" href="shop.html">فروشگاه نت‌ها</a>
+          </div>
+        </aside>
+
+        <section class="form-panel" aria-label="فرم ارسال پیام">
+          <div class="form-head">
+            <h2>ارسال پیام مستقیم</h2>
+            <p>پیام خود را بنویس تا در کوتاه‌ترین زمان بررسی شود.</p>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="senderName">نام و نام خانوادگی</label>
+                <input id="senderName" name="name" type="text" required placeholder="نام شما">
+              </div>
+              <div class="field">
+                <label for="senderEmail">ایمیل یا شماره تماس</label>
+                <input id="senderEmail" name="contact" type="text" required placeholder="name@example.com یا 09...">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="topic">موضوع پیام</label>
+              <select id="topic" name="topic">
+                <option value="سفارش و دانلود نت">سفارش و دانلود نت</option>
+                <option value="درخواست قطعه یا تنظیم جدید">درخواست قطعه یا تنظیم جدید</option>
+                <option value="پشتیبانی حساب کاربری">پشتیبانی حساب کاربری</option>
+                <option value="همکاری و تدریس">همکاری و تدریس</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">متن پیام</label>
+              <textarea id="message" name="message" required placeholder="جزئیات درخواست یا پرسش خود را بنویسید..."></textarea>
+            </div>
+
+            <div class="form-feedback" id="contactFeedback" role="status" aria-live="polite" hidden>
+              پیام شما با موفقیت ثبت شد. ممنون از همراهی شما با PIANOT.
+            </div>
+
+            <div class="submit-row">
+              <span class="submit-note">پاسخ‌ها معمولاً ظرف کمتر از ۲۴ ساعت کاری ارسال می‌شوند.</span>
+              <button type="submit" class="btn-submit">ارسال پیام ←</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="footer-logo" src="assets/pianot-wordmark.webp" alt="PIANOT">
+          <p>جایی برای کشف، انتخاب و تجربه نت‌های پیانو؛ مجموعه‌ای منتخب برای هر سطح از نوازندگی.</p>
+        </div>
+        <div>
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="shop.html">فروشگاه نت‌ها</a></li>
+            <li><a href="beginner.html">نت‌های مبتدی</a></li>
+            <li><a href="intermediate.html">نت‌های متوسط</a></li>
+            <li><a href="advanced.html">نت‌های پیشرفته</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>راهنمای مشتریان</h4>
+          <ul>
+            <li><a href="faq.html">سوالات متداول</a></li>
+            <li><a href="terms.html">قوانین و شرایط</a></li>
+            <li><a href="library.html">کتابخانه من</a></li>
+            <li><a href="orders.html">سفارش‌های من</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ارتباط با ما</h4>
+          <ul>
+            <li><a href="contact.html">تماس با ما</a></li>
+            <li><a href="about.html">درباره PIANOT</a></li>
+            <li><a href="mailto:hello@pianot.example" dir="ltr">hello@pianot.example</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const readArr = (k) => {
+        try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (_) { return []; }
+      };
+      const wBadge = document.getElementById('wishBadge');
+      const cBadge = document.getElementById('cartBadge');
+      if (wBadge) wBadge.textContent = readArr('pianot_wish').length;
+      if (cBadge) cBadge.textContent = readArr('pianot_cart').reduce((s, x) => s + Number(x.qty || 1), 0);
+
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', () => {
+          const open = mainNav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      const copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const email = 'hello@pianot.example';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(() => {});
+          }
+          copyBtn.textContent = 'کپی شد ✓';
+          setTimeout(() => { copyBtn.textContent = 'کپی ایمیل'; }, 1800);
+        });
+      }
+
+      const form = document.getElementById('contactForm');
+      const feedback = document.getElementById('contactFeedback');
+      if (form && feedback) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entry = {
+            name: form.elements.name.value.trim(),
+            contact: form.elements.contact.value.trim(),
+            topic: form.elements.topic.value,
+            message: form.elements.message.value.trim(),
+            date: new Date().toISOString()
+          };
+          const msgs = readArr('pianot_contact_messages');
+          msgs.unshift(entry);
+          try { localStorage.setItem('pianot_contact_messages', JSON.stringify(msgs)); } catch (_) {}
+          feedback.hidden = false;
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <link rel="icon" type="image/webp" href="assets/pianot-app-icon.webp">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09120e">
+  <title>نت‌های مناسب نوازندگان مبتدی | PIANOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-dark: #09120e;
+      --forest-mid: #162b23;
+      --cream: #f6f4ec;
+      --surface: #ffffff;
+      --gold: #d6b26e;
+      --gold-light: #ebd097;
+      --ink: #162620;
+      --muted: #617069;
+      --border: rgba(22, 38, 32, 0.11);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--forest-dark);
+      color: #dce6e0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(214, 178, 110, 0.22);
+    }
+    .topbar-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-links { display: flex; gap: 16px; white-space: nowrap; }
+    .topbar-links a:hover { color: var(--gold-light); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand-logo img { height: 30px; width: auto; display: block; }
+    .nav { display: flex; align-items: center; gap: 20px; }
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #273a33;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .nav a.is-active, .nav a:hover {
+      color: var(--forest-dark);
+      border-bottom-color: var(--gold);
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-auth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--forest-dark);
+      color: #f7f5ef;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.14);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      color: var(--forest-dark);
+    }
+    .badge-count {
+      position: absolute;
+      top: -6px;
+      inset-inline-end: -6px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.16);
+      background: #fff;
+      color: var(--forest-dark);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Banner */
+    .level-banner {
+      background: radial-gradient(circle at 18% 30%, rgba(214, 178, 110, 0.2), transparent 48%),
+                  linear-gradient(135deg, #0c1b15 0%, #172e25 65%, #09120e 100%);
+      color: #f7f5ef;
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(214, 178, 110, 0.28);
+    }
+    .breadcrumb { font-size: 12px; color: #c2d0c8; margin-bottom: 10px; }
+    .level-banner h1 { margin: 0 0 6px; font-size: clamp(25px, 3.2vw, 36px); font-weight: 800; color: #fff; }
+    .level-banner-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      letter-spacing: 2.6px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    /* Main */
+    .level-main { padding: 30px 0 64px; }
+
+    .level-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0e1d17 0%, #182f26 100%);
+      color: #f7f5ef;
+      border: 1px solid rgba(214, 178, 110, 0.36);
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .level-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .level-pill-link {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(214, 178, 110, 0.35);
+      color: #dce6e0;
+      transition: 150ms ease;
+    }
+    .level-pill-link.is-active, .level-pill-link:hover {
+      background: linear-gradient(135deg, #e8cb8e 0%, #c69d52 100%);
+      color: #0b1813;
+      border-color: transparent;
+    }
+
+    .level-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .sort-segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 13px;
+      background: #0e1d17;
+      border: 1px solid rgba(214, 178, 110, 0.36);
+      gap: 3px;
+    }
+    .sort-btn {
+      border: 0;
+      background: transparent;
+      color: #c9d6cf;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sort-btn.is-active {
+      background: linear-gradient(135deg, #e8cb8e 0%, #c69d52 100%);
+      color: #0b1813;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .score-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 26px rgba(22, 38, 32, 0.05);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .score-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(214, 178, 110, 0.72);
+      box-shadow: 0 20px 38px rgba(22, 38, 32, 0.12);
+    }
+    .score-cover {
+      padding: 20px 18px 18px;
+      background: radial-gradient(circle at 80% 18%, rgba(214, 178, 110, 0.24), transparent 55%),
+                  linear-gradient(155deg, #0d1c16 0%, #193128 100%);
+      color: #f7f5ef;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cover-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cover-edition {
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      color: var(--gold-light);
+    }
+    .wish-toggle {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .wish-toggle.is-saved {
+      background: var(--gold);
+      color: var(--forest-dark);
+      border-color: var(--gold);
+    }
+    .cover-notes {
+      font-size: 28px;
+      letter-spacing: 6px;
+      color: var(--gold-light);
+      text-align: center;
+      margin: 10px 0 4px;
+    }
+    .cover-format {
+      align-self: flex-start;
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .score-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .score-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .score-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f3f0e5;
+      color: var(--forest-mid);
+    }
+    .score-title { margin: 2px 0 0; font-size: 17px; font-weight: 800; color: var(--forest-dark); }
+    .score-composer { margin: 0; font-size: 12px; color: var(--muted); }
+    .score-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(22, 38, 32, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .score-price { font-size: 14px; font-weight: 800; color: var(--forest-dark); }
+    .add-cart-btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 13px;
+      background: linear-gradient(135deg, #13251e 0%, #224035 100%);
+      color: #f7f5ef;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 80;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--forest-dark);
+      color: #f7f5ef;
+      border: 1px solid rgba(214, 178, 110, 0.5);
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 200ms ease;
+      pointer-events: none;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .nav {
+        display: none;
+        position: fixed;
+        top: 112px;
+        inset-inline: 0;
+        z-index: 59;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px 16px 18px;
+        background: #0d1c16;
+        border-bottom: 1px solid rgba(214, 178, 110, 0.35);
+      }
+      .nav.is-open { display: flex; }
+      .nav a { color: #f7f5ef; padding: 10px 12px; border-radius: 10px; border-bottom: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+    }
+    @media (max-width: 560px) {
+      .topbar-motto { display: none; }
+      .btn-auth { padding: 0 11px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="topbar-motto">جهانی از نت‌ها، برای لحظه‌هایی که موسیقی آغاز می‌شود</div>
+        <div class="topbar-links">
+          <a href="faq.html">سوالات متداول</a>
+          <a href="contact.html">پشتیبانی</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand-logo" href="index.html" aria-label="PIANOT">
+          <img src="assets/pianot-wordmark.webp" alt="PIANOT">
+        </a>
+        <nav class="nav" id="mainNav" aria-label="ناوبری اصلی">
+          <a href="index.html">خانه</a>
+          <a href="shop.html">فروشگاه نت‌ها</a>
+          <a class="is-active" href="beginner.html">سطح نوازندگی</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn-auth" href="login.html">ورود / ثبت‌نام</a>
+          <a class="icon-btn" href="wishlist.html" aria-label="علاقه‌مندی‌ها">
+            <span class="badge-count" id="wishBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.4 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+            <span class="badge-count" id="cartBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7l-1.5-3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+            </svg>
+          </a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="level-banner">
+    <div class="container">
+      <div class="breadcrumb">خانه / PIANOT</div>
+      <h1>نت‌های مناسب نوازندگان مبتدی</h1>
+      <div class="level-banner-sub">A CURATED WORLD OF PIANO SHEET MUSIC</div>
+    </div>
+  </section>
+
+  <main class="level-main">
+    <div class="container">
+      <div class="level-notice">
+        <span>مجموعه‌ای برای سطح مبتدی؛ سطح دشواری هر قطعه در صفحه جزئیات آن مشخص شده است.</span>
+        <div class="level-pills">
+          <a class="level-pill-link is-active" href="beginner.html">مبتدی</a>
+          <a class="level-pill-link" href="intermediate.html">متوسط</a>
+          <a class="level-pill-link" href="advanced.html">پیشرفته</a>
+        </div>
+      </div>
+
+      <div class="level-toolbar">
+        <strong>قطعات منتخب این سطح</strong>
+        <div class="sort-segmented" role="group" aria-label="مرتب‌سازی">
+          <button type="button" class="sort-btn is-active" data-sort="default">پیش‌فرض</button>
+          <button type="button" class="sort-btn" data-sort="price-asc">ارزان‌ترین ↓</button>
+          <button type="button" class="sort-btn" data-sort="price-desc">گران‌ترین ↑</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="beginnerGrid"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="levelToast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SCORES = [
+        { id: '1', title: 'رویای آبی', composer: 'لودویکو ائناودی', level: 'متوسط', tag: 'جدید', format: 'PDF + MIDI', price: 145000, notes: '♬ ♪ ♩' },
+        { id: '2', title: 'قدم‌های کوچک', composer: 'PIANOT Studio', level: 'مبتدی', tag: 'مناسب شروع', format: 'PDF', price: 95000, notes: '♩ ♪ 𝄞' },
+        { id: '3', title: 'والس بهاری', composer: 'فردریک شوپن', level: 'پیشرفته', tag: 'منتخب', format: 'PDF + MIDI', price: 185000, notes: '♫ ♪ ♩' },
+        { id: '4', title: 'مهتاب در باغ', composer: 'کلود دبوسی', level: 'متوسط', tag: 'پرفروش', format: 'PDF + MIDI', price: 160000, notes: '𝄞 ♫ ♩' }
+      ];
+
+      const grid = document.getElementById('beginnerGrid');
+      const toastEl = document.getElementById('levelToast');
+      const sortButtons = Array.from(document.querySelectorAll('.sort-btn'));
+      let activeSort = 'default';
+
+      const readArr = (k) => {
+        try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (_) { return []; }
+      };
+      const writeArr = (k, v) => {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+      };
+      const fmtPrice = (n) => Number(n || 0).toLocaleString('fa-IR') + ' تومان';
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('is-show'), 2000);
+      }
+
+      function syncBadges() {
+        const w = document.getElementById('wishBadge');
+        const c = document.getElementById('cartBadge');
+        if (w) w.textContent = readArr('pianot_wish').length;
+        if (c) c.textContent = readArr('pianot_cart').reduce((s, x) => s + Number(x.qty || 1), 0);
+      }
+
+      function render() {
+        const wishIds = new Set(readArr('pianot_wish').map((x) => x.id));
+        let items = [...SCORES];
+        if (activeSort === 'price-asc') items.sort((a, b) => a.price - b.price);
+        if (activeSort === 'price-desc') items.sort((a, b) => b.price - a.price);
+
+        grid.innerHTML = items.map((s) => {
+          const saved = wishIds.has(s.id);
+          return `
+            <article class="score-card">
+              <div class="score-cover">
+                <div class="cover-top">
+                  <span class="cover-edition">PIANOT EDITION</span>
+                  <button type="button" class="wish-toggle ${saved ? 'is-saved' : ''}" data-wish="${s.id}" aria-label="علاقه‌مندی">♥</button>
+                </div>
+                <a href="product.html?id=${s.id}" class="cover-notes">${s.notes}</a>
+                <span class="cover-format">${s.format}</span>
+              </div>
+              <div class="score-body">
+                <div class="score-tags">
+                  <span class="score-tag">${s.tag}</span>
+                  <span class="score-tag">${s.level}</span>
+                </div>
+                <h3 class="score-title"><a href="product.html?id=${s.id}">${s.title}</a></h3>
+                <p class="score-composer">${s.composer}</p>
+                <div class="score-foot">
+                  <span class="score-price">${fmtPrice(s.price)}</span>
+                  <button type="button" class="add-cart-btn" data-add="${s.id}">افزودن به سبد</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      grid.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('[data-add]');
+        if (addBtn) {
+          const score = SCORES.find((x) => x.id === addBtn.dataset.add);
+          if (!score) return;
+          const cart = readArr('pianot_cart');
+          const found = cart.find((x) => x.id === score.id);
+          if (found) found.qty = Number(found.qty || 1) + 1;
+          else cart.push({ ...score, qty: 1 });
+          writeArr('pianot_cart', cart);
+          syncBadges();
+          showToast(`«${score.title}» به سبد خرید اضافه شد.`);
+          return;
+        }
+        const wishBtn = e.target.closest('[data-wish]');
+        if (wishBtn) {
+          const score = SCORES.find((x) => x.id === wishBtn.dataset.wish);
+          if (!score) return;
+          let wish = readArr('pianot_wish');
+          const exists = wish.some((x) => x.id === score.id);
+          if (exists) {
+            wish = wish.filter((x) => x.id !== score.id);
+            showToast(`«${score.title}» از علاقه‌مندی‌ها حذف شد.`);
+          } else {
+            wish.unshift(score);
+            showToast(`«${score.title}» به علاقه‌مندی‌ها اضافه شد.`);
+          }
+          writeArr('pianot_wish', wish);
+          syncBadges();
+          render();
+        }
+      });
+
+      sortButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSort = btn.dataset.sort || 'default';
+          sortButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+          render();
+        });
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', () => {
+          const open = mainNav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      syncBadges();
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <link rel="icon" type="image/webp" href="assets/pianot-app-icon.webp">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09120e">
+  <title>سوالات متداول | PIANOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-dark: #09120e;
+      --forest-mid: #162b23;
+      --cream: #f6f4ec;
+      --surface: #ffffff;
+      --gold: #d6b26e;
+      --gold-light: #ebd097;
+      --ink: #162620;
+      --muted: #617069;
+      --border: rgba(22, 38, 32, 0.11);
+      --border-gold: rgba(214, 178, 110, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--forest-dark);
+      color: #dce6e0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(214, 178, 110, 0.22);
+    }
+    .topbar-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-links { display: flex; gap: 16px; white-space: nowrap; }
+    .topbar-links a:hover { color: var(--gold-light); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand-logo img { height: 30px; width: auto; display: block; }
+    .nav { display: flex; align-items: center; gap: 20px; }
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #273a33;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .nav a.is-active, .nav a:hover {
+      color: var(--forest-dark);
+      border-bottom-color: var(--gold);
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-auth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--forest-dark);
+      color: #f7f5ef;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.14);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      color: var(--forest-dark);
+    }
+    .badge-count {
+      position: absolute;
+      top: -6px;
+      inset-inline-end: -6px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.16);
+      background: #fff;
+      color: var(--forest-dark);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Banner */
+    .faq-banner {
+      background: radial-gradient(circle at 18% 30%, rgba(214, 178, 110, 0.2), transparent 48%),
+                  linear-gradient(135deg, #0c1b15 0%, #172e25 65%, #09120e 100%);
+      color: #f7f5ef;
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(214, 178, 110, 0.28);
+    }
+    .breadcrumb { font-size: 12px; color: #c2d0c8; margin-bottom: 10px; }
+    .faq-banner h1 { margin: 0 0 6px; font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: #fff; }
+    .faq-banner-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      letter-spacing: 2.6px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    /* Main */
+    .faq-main { padding: 34px 0 64px; }
+    .faq-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .faq-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 22px rgba(22, 38, 32, 0.04);
+    }
+    .faq-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .faq-tab {
+      border: 1px solid rgba(22, 38, 32, 0.14);
+      background: #faf9f4;
+      color: var(--forest-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 150ms ease;
+    }
+    .faq-tab.is-active {
+      background: linear-gradient(135deg, #0c1b15 0%, #193128 100%);
+      color: var(--gold-light);
+      border-color: var(--border-gold);
+    }
+    .faq-search {
+      min-width: 220px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(22, 38, 32, 0.16);
+      background: #faf9f4;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .faq-search:focus { border-color: var(--gold); background: #fff; }
+
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(22, 38, 32, 0.04);
+      transition: border-color 180ms ease;
+    }
+    .faq-item[open] { border-color: var(--border-gold); }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .faq-cat-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(214, 178, 110, 0.22);
+      color: var(--forest-mid);
+    }
+    .faq-chev {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f5f2e7;
+      color: var(--forest-dark);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+    .faq-item[open] .faq-chev {
+      transform: rotate(45deg);
+      background: var(--gold);
+    }
+    .faq-answer {
+      padding: 0 22px 20px;
+      font-size: 14px;
+      line-height: 2;
+      color: var(--muted);
+      border-top: 1px solid #f0ede3;
+      padding-top: 14px;
+    }
+
+    .faq-empty {
+      text-align: center;
+      padding: 36px 18px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px dashed rgba(22, 38, 32, 0.2);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .faq-help-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 26px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #0b1813 0%, #172e25 100%);
+      color: #f7f5ef;
+      border: 1px solid var(--border-gold);
+    }
+    .faq-help-card strong { display: block; font-size: 16px; color: #fff; margin-bottom: 4px; }
+    .faq-help-card span { font-size: 13px; color: #c7d5cd; }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e8cb8e 0%, #c69d52 100%);
+      color: var(--forest-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(180deg, #0c1b15 0%, #070f0c 100%);
+      color: #dce6e0;
+      padding: 46px 0 38px;
+      border-top: 1px solid rgba(214, 178, 110, 0.28);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+      gap: 26px;
+    }
+    .footer-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+      margin-bottom: 12px;
+      filter: brightness(0) invert(1) sepia(0.18) saturate(0.75);
+    }
+    .footer-brand p { margin: 0; font-size: 13px; line-height: 1.9; color: #b7c6be; max-width: 300px; }
+    .footer h4 { margin: 0 0 12px; font-size: 14px; color: var(--gold-light); }
+    .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13px; color: #c8d5ce; }
+    .footer a:hover { color: #fff; }
+
+    /* Mobile Top-Only Menu */
+    @media (max-width: 960px) {
+      .nav {
+        display: none;
+        position: fixed;
+        top: 112px;
+        inset-inline: 0;
+        z-index: 59;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px 16px 18px;
+        background: #0d1c16;
+        border-bottom: 1px solid rgba(214, 178, 110, 0.35);
+      }
+      .nav.is-open { display: flex; }
+      .nav a { color: #f7f5ef; padding: 10px 12px; border-radius: 10px; border-bottom: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .topbar-motto { display: none; }
+      .btn-auth { padding: 0 11px; font-size: 12px; }
+      .faq-search { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="topbar-motto">جهانی از نت‌ها، برای لحظه‌هایی که موسیقی آغاز می‌شود</div>
+        <div class="topbar-links">
+          <a href="faq.html">سوالات متداول</a>
+          <a href="contact.html">پشتیبانی</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand-logo" href="index.html" aria-label="PIANOT">
+          <img src="assets/pianot-wordmark.webp" alt="PIANOT">
+        </a>
+        <nav class="nav" id="mainNav" aria-label="ناوبری اصلی">
+          <a href="index.html">خانه</a>
+          <a href="shop.html">فروشگاه نت‌ها</a>
+          <a href="beginner.html">سطح نوازندگی</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn-auth" href="login.html">ورود / ثبت‌نام</a>
+          <a class="icon-btn" href="wishlist.html" aria-label="علاقه‌مندی‌ها">
+            <span class="badge-count" id="wishBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.4 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+            <span class="badge-count" id="cartBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7l-1.5-3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+            </svg>
+          </a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="faq-banner">
+    <div class="container">
+      <div class="breadcrumb">خانه / PIANOT</div>
+      <h1>سوالات متداول</h1>
+      <div class="faq-banner-sub">A CURATED WORLD OF PIANO SHEET MUSIC</div>
+    </div>
+  </section>
+
+  <main class="faq-main">
+    <div class="container">
+      <div class="faq-shell">
+        <div class="faq-toolbar">
+          <div class="faq-tabs" role="tablist" aria-label="دسته‌بندی سوالات">
+            <button type="button" class="faq-tab is-active" data-cat="all">همه</button>
+            <button type="button" class="faq-tab" data-cat="files">فایل‌ها و فرمت</button>
+            <button type="button" class="faq-tab" data-cat="account">حساب و خرید</button>
+            <button type="button" class="faq-tab" data-cat="levels">سطح‌بندی</button>
+          </div>
+          <input type="search" class="faq-search" id="faqSearch" placeholder="جست‌وجو در سوالات...">
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <details class="faq-item" data-cat="files" open>
+            <summary>
+              <span class="faq-q-meta">
+                <span>فایل‌ها در چه قالبی ارائه می‌شوند؟</span>
+                <span class="faq-cat-pill">فایل‌ها و فرمت</span>
+              </span>
+              <span class="faq-chev" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              نت‌ها در قالب PDF استاندارد و با کیفیت مناسب چاپ یا تبلت ارائه می‌شوند و در برخی محصولات همراه با فایل MIDI برای تمرین دقیق‌تر قرار می‌گیرند.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="account">
+            <summary>
+              <span class="faq-q-meta">
+                <span>چطور به خریدها دسترسی داشته باشم؟</span>
+                <span class="faq-cat-pill">حساب و خرید</span>
+              </span>
+              <span class="faq-chev" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              فایل‌های خریداری‌شده در کتابخانهٔ شخصی حساب شما قرار می‌گیرند و از طریق بخش «کتابخانه نت‌ها» و «سفارش‌های من» همیشه در دسترس‌اند.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="levels">
+            <summary>
+              <span class="faq-q-meta">
+                <span>آیا می‌توانم نت‌ها را بر اساس سطح انتخاب کنم؟</span>
+                <span class="faq-cat-pill">سطح‌بندی</span>
+              </span>
+              <span class="faq-chev" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              بله؛ دسته‌بندی سطوح مبتدی، متوسط و پیشرفته در فروشگاه و صفحات اختصاصی سطح نوازندگی در نظر گرفته شده است تا انتخاب دقیق‌تر باشد.
+            </div>
+          </details>
+
+          <details class="faq-item" data-cat="account">
+            <summary>
+              <span class="faq-q-meta">
+                <span>امکان ذخیرهٔ قطعات موردعلاقه قبل از خرید وجود دارد؟</span>
+                <span class="faq-cat-pill">حساب و خرید</span>
+              </span>
+              <span class="faq-chev" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              بله؛ با زدن آیکون قلب روی هر کارت در فروشگاه، قطعه وارد لیست علاقه‌مندی‌های شما می‌شود و هر زمان بخواهید می‌توانید آن را به سبد خرید منتقل کنید.
+            </div>
+          </details>
+        </div>
+
+        <div class="faq-empty" id="faqEmpty" hidden>
+          سوالی با این عبارت پیدا نشد. کلیدواژه را تغییر بده یا با پشتیبانی تماس بگیر.
+        </div>
+
+        <section class="faq-help-card" aria-label="پشتیبانی بیشتر">
+          <div>
+            <strong>پاسخ سوالت را پیدا نکردی؟</strong>
+            <span>تیم PIANOT آماده است درباره سفارش، تنظیم یا انتخاب قطعه راهنمایی‌ات کند.</span>
+          </div>
+          <a class="btn-gold" href="contact.html">تماس با پشتیبانی ←</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="footer-logo" src="assets/pianot-wordmark.webp" alt="PIANOT">
+          <p>جایی برای کشف، انتخاب و تجربه نت‌های پیانو؛ مجموعه‌ای منتخب برای هر سطح از نوازندگی.</p>
+        </div>
+        <div>
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="shop.html">فروشگاه نت‌ها</a></li>
+            <li><a href="beginner.html">نت‌های مبتدی</a></li>
+            <li><a href="intermediate.html">نت‌های متوسط</a></li>
+            <li><a href="advanced.html">نت‌های پیشرفته</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>راهنمای مشتریان</h4>
+          <ul>
+            <li><a href="faq.html">سوالات متداول</a></li>
+            <li><a href="terms.html">قوانین و شرایط</a></li>
+            <li><a href="library.html">کتابخانه من</a></li>
+            <li><a href="orders.html">سفارش‌های من</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ارتباط با ما</h4>
+          <ul>
+            <li><a href="contact.html">تماس با ما</a></li>
+            <li><a href="about.html">درباره PIANOT</a></li>
+            <li><a href="mailto:hello@pianot.example" dir="ltr">hello@pianot.example</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const readArr = (k) => {
+        try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (_) { return []; }
+      };
+      const wBadge = document.getElementById('wishBadge');
+      const cBadge = document.getElementById('cartBadge');
+      if (wBadge) wBadge.textContent = readArr('pianot_wish').length;
+      if (cBadge) cBadge.textContent = readArr('pianot_cart').reduce((s, x) => s + Number(x.qty || 1), 0);
+
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', () => {
+          const open = mainNav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      const tabs = Array.from(document.querySelectorAll('.faq-tab'));
+      const search = document.getElementById('faqSearch');
+      const items = Array.from(document.querySelectorAll('.faq-item'));
+      const empty = document.getElementById('faqEmpty');
+      let activeCat = 'all';
+
+      function filterFaq() {
+        const q = (search && search.value || '').trim().toLowerCase();
+        let visible = 0;
+        items.forEach((item) => {
+          const okCat = activeCat === 'all' || item.dataset.cat === activeCat;
+          const okText = !q || item.textContent.toLowerCase().includes(q);
+          const show = okCat && okText;
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+        if (empty) empty.hidden = visible > 0;
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCat = tab.dataset.cat || 'all';
+          tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+          filterFaq();
+        });
+      });
+      if (search) search.addEventListener('input', filterFaq);
+    })();
+  </script>
+</body>
+</html>

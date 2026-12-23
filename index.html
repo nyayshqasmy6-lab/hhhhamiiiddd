@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <link rel="icon" type="image/webp" href="assets/pianot-app-icon.webp">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09120e">
+  <title>خانه | PIANOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-dark: #09120e;
+      --forest-mid: #142720;
+      --cream: #f6f4ec;
+      --gold: #d6b26e;
+      --gold-light: #ebd097;
+      --ink: #162620;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--forest-dark);
+      color: #dce6e0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(214, 178, 110, 0.22);
+    }
+    .topbar-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-links { display: flex; gap: 16px; white-space: nowrap; }
+    .topbar-links a:hover { color: var(--gold-light); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(22, 38, 32, 0.08);
+    }
+    .header-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand-logo img { height: 30px; width: auto; display: block; }
+    .nav { display: flex; align-items: center; gap: 20px; }
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #273a33;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .nav a.is-active, .nav a:hover {
+      color: var(--forest-dark);
+      border-bottom-color: var(--gold);
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-auth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--forest-dark);
+      color: #f7f5ef;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.14);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      color: var(--forest-dark);
+    }
+    .badge-count {
+      position: absolute;
+      top: -6px;
+      inset-inline-end: -6px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 38, 32, 0.16);
+      background: #fff;
+      color: var(--forest-dark);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Hero Stage */
+    .pianot-hero-stage { padding: 28px 0 64px; }
+
+    .hero-atelier {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) minmax(0, 1.06fr);
+      gap: 34px;
+      align-items: center;
+      padding: 36px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 12% 14%, rgba(214, 178, 110, 0.18), transparent 44%),
+                  linear-gradient(145deg, #0b1813 0%, #152a22 58%, #08120e 100%);
+      border: 1px solid rgba(214, 178, 110, 0.36);
+      box-shadow: 0 30px 70px rgba(9, 18, 14, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      color: #f7f5ef;
+      overflow: hidden;
+    }
+
+    .hero-glass-frame {
+      padding: 22px;
+      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(214, 178, 110, 0.28);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 11px;
+    }
+    .hero-pill-gold {
+      font-family: "Inter", sans-serif;
+      letter-spacing: 1.2px;
+      color: var(--gold-light);
+      background: rgba(214, 178, 110, 0.14);
+      border: 1px solid rgba(214, 178, 110, 0.34);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .hero-pill-live { color: #c7d5cd; }
+
+    .hero-medallion {
+      position: relative;
+      width: 192px;
+      height: 192px;
+      margin: 6px auto 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 35% 30%, rgba(235, 208, 151, 0.24), rgba(11, 22, 18, 0.9) 72%);
+      box-shadow: 0 0 42px rgba(214, 178, 110, 0.18), inset 0 0 24px rgba(0, 0, 0, 0.5);
+    }
+    .medallion-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(214, 178, 110, 0.38);
+      animation: spinSlow 28s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .medallion-clef {
+      font-size: 76px;
+      line-height: 1;
+      color: var(--gold-light);
+      text-shadow: 0 10px 28px rgba(214, 178, 110, 0.35);
+    }
+    .medallion-stamp {
+      position: absolute;
+      bottom: 6px;
+      left: -8px;
+      background: #f6f4ec;
+      color: var(--forest-dark);
+      padding: 8px 12px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+    .medallion-stamp strong { display: block; font-family: "Inter", sans-serif; font-size: 11px; }
+    .medallion-stamp span { font-size: 10px; color: #5b6962; }
+
+    .hero-piano-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: #c5d3cb;
+    }
+    .hero-chime-btn {
+      border: 1px solid rgba(214, 178, 110, 0.45);
+      background: rgba(214, 178, 110, 0.16);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .hero-keys {
+      display: flex;
+      height: 92px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #070e0b;
+      padding: 3px;
+      gap: 2px;
+    }
+    .p-key.white {
+      flex: 1;
+      border: 0;
+      border-radius: 0 0 7px 7px;
+      background: linear-gradient(180deg, #ffffff 0%, #e7e2d5 100%);
+      cursor: pointer;
+      transition: transform 80ms ease, background 120ms ease;
+    }
+    .p-key.white.is-pressed { transform: translateY(3px); background: var(--gold-light); }
+    .p-key.black {
+      width: 24px;
+      height: 56px;
+      margin: 0 -13px;
+      z-index: 2;
+      border: 1px solid rgba(214, 178, 110, 0.35);
+      border-radius: 0 0 6px 6px;
+      background: linear-gradient(180deg, #22342d 0%, #09110d 100%);
+      cursor: pointer;
+    }
+    .p-key.black.is-pressed { transform: translateY(2px); background: var(--gold); }
+
+    .hero-copy-col { display: flex; flex-direction: column; gap: 16px; }
+    .hero-kicker {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(32px, 4.2vw, 52px);
+      line-height: 1.18;
+      font-weight: 800;
+      color: #fff;
+    }
+    .hero-title span {
+      display: block;
+      background: linear-gradient(90deg, #f5e1b5 0%, #cfa558 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-lead {
+      margin: 0;
+      font-size: 14px;
+      line-height: 2;
+      color: #c7d4cd;
+      max-width: 540px;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e8cb8e 0%, #c69d52 100%);
+      color: #0d1c16;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 14px 30px rgba(214, 178, 110, 0.28);
+    }
+    .hero-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(214, 178, 110, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f7f5ef;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .hero-trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .trust-pill-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .trust-pill-card strong { display: block; font-size: 13px; color: var(--gold-light); }
+    .trust-pill-card span { font-size: 11px; color: #b5c3bc; }
+
+    .hero-levels-strip {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hero-level-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid rgba(22, 38, 32, 0.12);
+      box-shadow: 0 10px 26px rgba(22, 38, 32, 0.06);
+      transition: transform 200ms ease, border-color 200ms ease;
+    }
+    .hero-level-btn:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .lvl-num {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(214, 178, 110, 0.25);
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+    .hero-level-btn strong { display: block; font-size: 15px; }
+    .hero-level-btn small { font-size: 12px; color: #5f6e67; }
+    .lvl-arrow { margin-inline-start: auto; font-size: 18px; color: #9e7f42; }
+
+    /* Responsive Top-Only Mobile Menu (No Bottom Bar) */
+    @media (max-width: 960px) {
+      .nav {
+        display: none;
+        position: fixed;
+        top: 112px;
+        inset-inline: 0;
+        z-index: 59;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px 16px 18px;
+        background: #0d1c16;
+        border-bottom: 1px solid rgba(214, 178, 110, 0.35);
+      }
+      .nav.is-open { display: flex; }
+      .nav a { color: #f7f5ef; padding: 10px 12px; border-radius: 10px; border-bottom: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .hero-atelier { grid-template-columns: 1fr; padding: 22px 18px; gap: 24px; }
+      .hero-levels-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .topbar-motto { display: none; }
+      .btn-auth { padding: 0 11px; font-size: 12px; }
+      .hero-trust-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="topbar-motto">جهانی از نت‌ها، برای لحظه‌هایی که موسیقی آغاز می‌شود</div>
+        <div class="topbar-links">
+          <a href="faq.html">سوالات متداول</a>
+          <a href="contact.html">پشتیبانی</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand-logo" href="index.html" aria-label="PIANOT">
+          <img src="assets/pianot-wordmark.webp" alt="PIANOT">
+        </a>
+        <nav class="nav" id="mainNav" aria-label="ناوبری اصلی">
+          <a class="is-active" href="index.html">خانه</a>
+          <a href="shop.html">فروشگاه نت‌ها</a>
+          <a href="beginner.html">سطح نوازندگی</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn-auth" href="login.html">ورود / ثبت‌نام</a>
+          <a class="icon-btn" href="wishlist.html" aria-label="علاقه‌مندی‌ها">
+            <span class="badge-count" id="wishBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.4 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+            <span class="badge-count" id="cartBadge">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7l-1.5-3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+            </svg>
+          </a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pianot-hero-stage">
+    <div class="container">
+      <section class="hero-atelier" aria-label="معرفی PIANOT">
+        <div class="hero-glass-frame">
+          <div class="hero-meta-bar">
+            <span class="hero-pill-gold">ATELIER EDITION · 2026</span>
+            <span class="hero-pill-live" id="heroNoteReadout">آماده برای نواختن · C4</span>
+          </div>
+
+          <div class="hero-medallion" aria-hidden="true">
+            <div class="medallion-ring"></div>
+            <div class="medallion-clef">𝄞</div>
+            <div class="medallion-stamp">
+              <strong>PIANOT</strong>
+              <span>PDF &amp; MIDI</span>
+            </div>
+          </div>
+
+          <div class="hero-piano-caption">
+            <span>کلاویه‌های تعاملی (کلیک کنید)</span>
+            <button type="button" class="hero-chime-btn" id="playArpeggioBtn">آرپژ نمونه ♪</button>
+          </div>
+          <div class="hero-keys" id="heroPianoKeys" role="group" aria-label="پیانوی تعاملی">
+            <button type="button" class="p-key white" data-note="C4" data-freq="261.63"></button>
+            <button type="button" class="p-key black" data-note="C#4" data-freq="277.18"></button>
+            <button type="button" class="p-key white" data-note="D4" data-freq="293.66"></button>
+            <button type="button" class="p-key black" data-note="D#4" data-freq="311.13"></button>
+            <button type="button" class="p-key white" data-note="E4" data-freq="329.63"></button>
+            <button type="button" class="p-key white" data-note="F4" data-freq="349.23"></button>
+            <button type="button" class="p-key black" data-note="F#4" data-freq="369.99"></button>
+            <button type="button" class="p-key white" data-note="G4" data-freq="392.00"></button>
+            <button type="button" class="p-key black" data-note="G#4" data-freq="415.30"></button>
+            <button type="button" class="p-key white" data-note="A4" data-freq="440.00"></button>
+            <button type="button" class="p-key black" data-note="A#4" data-freq="466.16"></button>
+            <button type="button" class="p-key white" data-note="B4" data-freq="493.88"></button>
+            <button type="button" class="p-key white" data-note="C5" data-freq="523.25"></button>
+          </div>
+        </div>
+
+        <div class="hero-copy-col">
+          <span class="hero-kicker">THE ART OF PLAYING</span>
+          <h1 class="hero-title">هر نت، آغاز یک <span>داستان تازه</span></h1>
+          <p class="hero-lead">
+            مجموعه‌ای منتخب و ویراسته‌شده از نت‌های پیانو؛ از نخستین تمرین‌های اصولی تا تنظیم‌های کنسرتی. قطعه بعدی‌ات را با دقت چاپی، فایل MIDI و دسترسی آنی انتخاب کن.
+          </p>
+          <div class="hero-cta-row">
+            <a href="shop.html" class="hero-btn-primary">کشف نت‌ها ←</a>
+            <a href="about.html" class="hero-btn-glass">درباره PIANOT</a>
+          </div>
+          <div class="hero-trust-grid">
+            <div class="trust-pill-card"><strong>PDF + MIDI</strong><span>کیفیت چاپ و تمرین</span></div>
+            <div class="trust-pill-card"><strong>۳ سطح دقیق</strong><span>مبتدی تا پیشرفته</span></div>
+            <div class="trust-pill-card"><strong>کتابخانه دائمی</strong><span>دانلود مجدد نامحدود</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-levels-strip" aria-label="انتخاب سریع سطح نوازندگی">
+        <a href="beginner.html" class="hero-level-btn">
+          <span class="lvl-num">01</span>
+          <div><strong>مبتدی</strong><small>تمرین‌های پایه و روان</small></div>
+          <span class="lvl-arrow">←</span>
+        </a>
+        <a href="intermediate.html" class="hero-level-btn">
+          <span class="lvl-num">02</span>
+          <div><strong>متوسط</strong><small>آثار احساسی و فیلم</small></div>
+          <span class="lvl-arrow">←</span>
+        </a>
+        <a href="advanced.html" class="hero-level-btn">
+          <span class="lvl-num">03</span>
+          <div><strong>پیشرفته</strong><small>تنظیم‌های کنسرتی و تکنیکی</small></div>
+          <span class="lvl-arrow">←</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const readCount = (key) => {
+        try { const arr = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(arr) ? arr.length : 0; }
+        catch (_) { return 0; }
+      };
+      const wBadge = document.getElementById('wishBadge');
+      const cBadge = document.getElementById('cartBadge');
+      if (wBadge) wBadge.textContent = readCount('pianot_wish');
+      if (cBadge) cBadge.textContent = readCount('pianot_cart');
+
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('mainNav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', () => {
+          const open = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      const keysWrap = document.getElementById('heroPianoKeys');
+      const readout = document.getElementById('heroNoteReadout');
+      const arpBtn = document.getElementById('playArpeggioBtn');
+      let audioCtx = null;
+
+      function tone(freq, dur = 0.45) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = Number(freq);
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur + 0.02);
+        } catch (_) {}
+      }
+
+      function press(btn) {
+        if (!btn) return;
+        btn.classList.add('is-pressed');
+        if (readout) readout.textContent = 'در حال نواختن · ' + (btn.dataset.note || 'C4');
+        tone(btn.dataset.freq || 261.63);
+        setTimeout(() => btn.classList.remove('is-pressed'), 220);
+      }
+
+      if (keysWrap) {
+        keysWrap.addEventListener('click', (e) => {
+          const k = e.target.closest('.p-key');
+          if (k) press(k);
+        });
+      }
+      if (arpBtn && keysWrap) {
+        arpBtn.addEventListener('click', () => {
+          ['C4', 'E4', 'G4', 'C5'].forEach((n, i) => {
+            setTimeout(() => press(keysWrap.querySelector('[data-note="' + n + '"]')), i * 140);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
